@@ -7,53 +7,103 @@
 <meta name="description" content="Entre no grupo VIP de ofertas do Dia a Dia no WhatsApp.">
 <meta property="og:title" content="Ofertas do Dia a Dia 💜 Grupo VIP">
 <meta property="og:description" content="Achadinhos, cupons e promoções todos os dias. Toque para entrar.">
-<meta property="og:image" content="https://ofertasdodiaadia.github.io/grupo/logo.jpg">
-<meta property="og:url" content="https://ofertasdodiaadia.github.io/grupo/">
+<meta property="og:image" content="https://ofertasdodiaadia.com.br/logo.jpg">
+<meta property="og:url" content="https://ofertasdodiaadia.com.br/">
 <meta property="og:type" content="website">
 <link rel="icon" href="logo.jpg">
+<script>
+// ==== PIXEL DA META: cole o ID entre as aspas (só números) ====
+var PIXEL_ID = "";
+// ==============================================================
+if (PIXEL_ID) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', PIXEL_ID);
+  fbq('track', 'PageView');
+}
+</script>
 <style>
-  :root { --roxo:#5b2a86; --roxo-escuro:#3d1a5c; --amarelo:#ffc928; --branco:#fff; }
-  * { box-sizing:border-box; }
-  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
-         background:linear-gradient(160deg,var(--roxo) 0%,var(--roxo-escuro) 100%);
-         font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--branco); padding:16px; }
-  .card { width:100%; max-width:380px; text-align:center; }
-  img { width:140px; height:140px; border-radius:50%; border:4px solid var(--amarelo); }
-  h1 { font-size:24px; margin:18px 0 6px; }
-  p { margin:0 0 22px; opacity:.9; line-height:1.4; }
-  a.botao { display:block; background:var(--amarelo); color:var(--roxo-escuro); font-weight:800;
-            font-size:18px; text-decoration:none; padding:16px; border-radius:14px; }
-  small { display:block; margin-top:16px; opacity:.7; }
-  a.tg { color:var(--amarelo); }
+:root { --roxo:#5b2a86; --roxo-escuro:#3d1a5c; --amarelo:#ffc928; --branco:#fff; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(160deg,var(--roxo) 0%,var(--roxo-escuro) 100%);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--branco); padding:16px; }
+.card { width:100%; max-width:380px; text-align:center; }
+img { width:140px; height:140px; border-radius:50%; border:4px solid var(--amarelo); }
+h1 { font-size:24px; margin:18px 0 6px; }
+p { margin:0 0 22px; opacity:.9; line-height:1.4; }
+a.botao { display:block; background:var(--amarelo); color:var(--roxo-escuro); font-weight:800;
+  font-size:18px; text-decoration:none; padding:16px; border-radius:14px; }
+small { display:block; margin-top:16px; opacity:.7; }
+a.tg { color:var(--amarelo); }
+/* modo anúncio (?ads=1 ou vindo do Facebook/Instagram) */
+body.ads .card { max-width:420px; }
+body.ads img { width:170px; height:170px; }
+body.ads h1 { font-size:32px; line-height:1.15; margin:22px 0 12px; }
+body.ads h1 span { color:var(--amarelo); }
+body.ads p { font-size:18px; }
+body.ads a.botao { font-size:22px; padding:22px 16px; border-radius:18px;
+  box-shadow:0 8px 24px rgba(0,0,0,.25); animation:pulsa 1.6s ease-in-out infinite; }
+body.ads ul { list-style:none; padding:0; margin:0 0 24px; font-size:16px; line-height:1.9; }
+@keyframes pulsa { 0%,100% { transform:scale(1); } 50% { transform:scale(1.04); } }
 </style>
 </head>
 <body>
 <div class="card">
   <img src="logo.jpg" alt="Ofertas do Dia a Dia">
-  <h1>Ofertas do Dia a Dia 💜</h1>
-  <p>Achadinhos, cupons e promoções todos os dias.<br>Abrindo o grupo para você...</p>
+  <h1 id="titulo">Ofertas do Dia a Dia 💜</h1>
+  <p id="texto">Achadinhos, cupons e promoções todos os dias.<br>Abrindo o grupo para você...</p>
   <a class="botao" id="botao" href="https://chat.whatsapp.com/HNnErOQyrWFKNUZ3sV1H1W">✅ Entrar no grupo do WhatsApp</a>
   <small>Prefere Telegram? <a class="tg" href="https://t.me/ofertasdodiaadiabr">t.me/ofertasdodiaadiabr</a></small>
 </div>
 <script>
-  // ==== EDITE SÓ AQUI ====
-  // Quando um grupo encher, mude "cheio: false" para "cheio: true"
-  // e adicione o próximo grupo embaixo. A página sempre abre o primeiro que não está cheio.
-  var GRUPOS = [
-    { nome: "Ofertas do Dia a Dia #11", link: "https://chat.whatsapp.com/HNnErOQyrWFKNUZ3sV1H1W", cheio: false }
-    // , { nome: "Ofertas do Dia a Dia #12", link: "https://chat.whatsapp.com/COLE_AQUI", cheio: false }
-  ];
-  // =======================
+// ==== EDITE SÓ AQUI ====
+// Quando um grupo encher, mude "cheio: false" para "cheio: true"
+// e adicione o próximo grupo embaixo. A página sempre abre o primeiro que não está cheio.
+var GRUPOS = [
+  { nome: "Ofertas do Dia a Dia #11", link: "https://chat.whatsapp.com/HNnErOQyrWFKNUZ3sV1H1W", cheio: false }
+  // , { nome: "Ofertas do Dia a Dia #12", link: "https://chat.whatsapp.com/COLE_AQUI", cheio: false }
+];
+// =======================
 
-  var grupo = GRUPOS.filter(function (g) { return !g.cheio; })[0];
-  var botao = document.getElementById("botao");
-  if (grupo) {
-    botao.href = grupo.link;
+var grupo = GRUPOS.filter(function (g) { return !g.cheio; })[0];
+var botao = document.getElementById("botao");
+var busca = window.location.search;
+// Veio de anúncio? (?ads=1 ou fbclid que a Meta coloca sozinha)
+var MODO_ANUNCIO = /[?&]ads=1(&|$)/.test(busca) || /[?&]fbclid=/.test(busca);
+
+if (MODO_ANUNCIO) {
+  document.body.className = "ads";
+  document.getElementById("titulo").innerHTML = "Entre no Grupo VIP e receba as promoções <span>primeiro</span> 💜";
+  document.getElementById("texto").outerHTML =
+    "<ul><li>✅ Cupons e achadinhos todo dia</li><li>✅ Mercado Livre, Shopee e mais</li><li>✅ Grátis e sem bagunça: só ofertas</li></ul>";
+  botao.textContent = "💜 QUERO ENTRAR NO GRUPO VIP";
+}
+
+if (grupo) {
+  botao.href = grupo.link;
+  // Visita normal: abre o grupo sozinho. Anúncio: espera o clique (conta o Lead).
+  if (!MODO_ANUNCIO) {
     setTimeout(function () { window.location.href = grupo.link; }, 1200);
-  } else {
-    botao.href = "https://t.me/ofertasdodiaadiabr";
-    botao.textContent = "✅ Grupos cheios: entre no Telegram";
   }
+} else {
+  botao.href = "https://t.me/ofertasdodiaadiabr";
+  botao.textContent = "✅ Grupos cheios: entre no Telegram";
+}
+
+// Clique no botão: avisa o Pixel (Lead) e depois abre o grupo
+botao.addEventListener("click", function (ev) {
+  if (typeof fbq !== "function") return; // sem Pixel: link normal
+  ev.preventDefault();
+  var destino = botao.href;
+  var foi = false;
+  function abrir() { if (!foi) { foi = true; window.location.href = destino; } }
+  try { fbq("track", "Lead"); } catch (e) {}
+  setTimeout(abrir, 300);
+});
 </script>
 </body>
 </html>
