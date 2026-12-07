@@ -12,17 +12,32 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="logo.jpg">
 <script>
+// ==== GOOGLE ANALYTICS 4: ID de métricas (começa com G-) ====
+var GA_ID = "G-ME72SEK5VT";
+// =============================================================
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+if (GA_ID) {
+  var ga = document.createElement("script");
+  ga.async = true;
+  ga.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+  document.head.appendChild(ga);
+  gtag("js", new Date());
+  gtag("config", GA_ID);
+}
+</script>
+<script>
 // ==== PIXEL DA META: cole o ID entre as aspas (só números) ====
 var PIXEL_ID = "1150180607730694";
 // ==============================================================
 if (PIXEL_ID) {
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-  document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', PIXEL_ID);
-  fbq('track', 'PageView');
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', PIXEL_ID);
+fbq('track', 'PageView');
 }
 </script>
 <style>
@@ -57,7 +72,7 @@ body.ads ul { list-style:none; padding:0; margin:0 0 24px; font-size:16px; line-
   <h1 id="titulo">Ofertas do Dia a Dia 💜</h1>
   <p id="texto">Achadinhos, cupons e promoções todos os dias.<br>Abrindo o grupo para você...</p>
   <a class="botao" id="botao" href="https://chat.whatsapp.com/HNnErOQyrWFKNUZ3sV1H1W">✅ Entrar no grupo do WhatsApp</a>
-  <small>Prefere Telegram? <a class="tg" href="https://t.me/ofertasdodiaadiabr">t.me/ofertasdodiaadiabr</a></small>
+  <small>Prefere Telegram? <a class="tg" id="tg" href="https://t.me/ofertasdodiaadiabr">t.me/ofertasdodiaadiabr</a></small>
 </div>
 <script>
 // ==== EDITE SÓ AQUI ====
@@ -75,6 +90,30 @@ var busca = window.location.search;
 // Veio de anúncio? (?ads=1 ou fbclid que a Meta coloca sozinha)
 var MODO_ANUNCIO = /[?&]ads=1(&|$)/.test(busca) || /[?&]fbclid=/.test(busca);
 
+// Registra a entrada no grupo no Analytics e no Pixel, depois abre o link.
+// como: "clique" (tocou no botão) ou "automatico" (a página abriu sozinha)
+var saiu = false;
+function entrarNoGrupo(destino, como) {
+  if (saiu) return;
+  saiu = true;
+  var foi = false;
+  function abrir() { if (!foi) { foi = true; window.location.href = destino; } }
+  try {
+    gtag("event", "entrar_grupo", {
+      metodo: como, anuncio: MODO_ANUNCIO ? "sim" : "nao",
+      transport_type: "beacon", event_callback: abrir, event_timeout: 600
+    });
+    gtag("event", "generate_lead", { transport_type: "beacon" });
+  } catch (e) {}
+  try {
+    if (typeof fbq === "function") {
+      if (como === "clique") fbq("track", "Lead");
+      else fbq("trackCustom", "EntrouNoGrupo", { metodo: como });
+    }
+  } catch (e) {}
+  setTimeout(abrir, 600);
+}
+
 if (MODO_ANUNCIO) {
   document.body.className = "ads";
   document.getElementById("titulo").innerHTML = "Entre no Grupo VIP e receba as promoções <span>primeiro</span> 💜";
@@ -87,22 +126,23 @@ if (grupo) {
   botao.href = grupo.link;
   // Visita normal: abre o grupo sozinho. Anúncio: espera o clique (conta o Lead).
   if (!MODO_ANUNCIO) {
-    setTimeout(function () { window.location.href = grupo.link; }, 1200);
+    setTimeout(function () { entrarNoGrupo(botao.href, "automatico"); }, 1200);
   }
 } else {
   botao.href = "https://t.me/ofertasdodiaadiabr";
   botao.textContent = "✅ Grupos cheios: entre no Telegram";
 }
 
-// Clique no botão: avisa o Pixel (Lead) e depois abre o grupo
+// Clique no botão: avisa o Analytics e o Pixel (Lead) e depois abre o grupo
 botao.addEventListener("click", function (ev) {
-  if (typeof fbq !== "function") return; // sem Pixel: link normal
   ev.preventDefault();
-  var destino = botao.href;
-  var foi = false;
-  function abrir() { if (!foi) { foi = true; window.location.href = destino; } }
-  try { fbq("track", "Lead"); } catch (e) {}
-  setTimeout(abrir, 300);
+  entrarNoGrupo(botao.href, "clique");
+});
+
+// Clique no Telegram
+document.getElementById("tg").addEventListener("click", function () {
+  try { gtag("event", "abrir_telegram", { transport_type: "beacon" }); } catch (e) {}
+  try { if (typeof fbq === "function") fbq("trackCustom", "AbriuTelegram"); } catch (e) {}
 });
 </script>
 </body>
