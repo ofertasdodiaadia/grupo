@@ -40,6 +40,10 @@ fbq('init', PIXEL_ID);
 fbq('track', 'PageView');
 }
 </script>
+<script>
+// ==== MICROSOFT CLARITY (gravação de sessões e mapa de calor) ====
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zqn92wx7ew");
+</script>
 <style>
 :root { --roxo:#5b2a86; --roxo-escuro:#3d1a5c; --amarelo:#ffc928; --branco:#fff; }
 * { box-sizing:border-box; }
@@ -63,6 +67,7 @@ body.ads p { font-size:18px; }
 body.ads a.botao { font-size:22px; padding:22px 16px; border-radius:18px;
   box-shadow:0 8px 24px rgba(0,0,0,.25); animation:pulsa 1.6s ease-in-out infinite; }
 body.ads ul { list-style:none; padding:0; margin:0 0 24px; font-size:16px; line-height:1.9; }
+#entradas { display:none; margin:0 0 14px; font-size:15px; font-weight:700; color:var(--amarelo); }
 @keyframes pulsa { 0%,100% { transform:scale(1); } 50% { transform:scale(1.04); } }
 </style>
 </head>
@@ -71,6 +76,7 @@ body.ads ul { list-style:none; padding:0; margin:0 0 24px; font-size:16px; line-
   <img src="logo.jpg" alt="Ofertas do Dia a Dia">
   <h1 id="titulo">Ofertas do Dia a Dia 💜</h1>
   <p id="texto">Achadinhos, cupons e promoções todos os dias.<br>Abrindo o grupo para você...</p>
+  <div id="entradas"></div>
   <a class="botao" id="botao" href="https://chat.whatsapp.com/HNnErOQyrWFKNUZ3sV1H1W">✅ Entrar no grupo do WhatsApp</a>
   <small>Prefere Telegram? <a class="tg" id="tg" href="https://t.me/ofertasdodiaadiabr">t.me/ofertasdodiaadiabr</a></small>
 </div>
@@ -120,6 +126,14 @@ if (MODO_ANUNCIO) {
   document.getElementById("texto").outerHTML =
     "<ul><li>✅ Cupons e achadinhos todo dia</li><li>✅ Mercado Livre, Shopee e Amazon dos EUA</li><li>✅ Grátis e sem bagunça: só ofertas</li></ul>";
   botao.textContent = "💜 QUERO ENTRAR NO GRUPO VIP";
+  // Número REAL de quem entrou nos grupos (contado pela ponte). Só aparece a partir de 3.
+  fetch("https://wa.ofertasdodiaadia.com.br/entradas").then(function (r) { return r.json(); }).then(function (d) {
+    var n = d.hoje >= 3 ? d.hoje : (d.ultimas24h >= 3 ? d.ultimas24h : 0);
+    if (!n) return;
+    var el = document.getElementById("entradas");
+    el.textContent = "✅ " + n + " pessoas entraram nos grupos " + (d.hoje >= 3 ? "hoje" : "nas últimas 24 h");
+    el.style.display = "block";
+  }).catch(function () {});
 }
 
 if (grupo) {
