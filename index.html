@@ -59,16 +59,29 @@ a.botao { display:block; background:var(--amarelo); color:var(--roxo-escuro); fo
 small { display:block; margin-top:16px; opacity:.7; }
 a.tg { color:var(--amarelo); }
 /* modo anúncio (?ads=1 ou vindo do Facebook/Instagram) */
-body.ads .card { max-width:420px; }
-body.ads img { width:170px; height:170px; }
-body.ads h1 { font-size:32px; line-height:1.15; margin:22px 0 12px; }
+#anuncio, #selos { display:none; }
+body.ads { display:block; line-height:1.4; }
+body.ads .card { max-width:430px; margin:0 auto; }
+body.ads .card > img { width:76px; height:76px; border-width:3px; }
+body.ads h1 { font-size:27px; line-height:1.18; margin:10px 0 6px; text-wrap:balance; }
 body.ads h1 span { color:var(--amarelo); }
-body.ads p { font-size:18px; }
-body.ads a.botao { font-size:22px; padding:22px 16px; border-radius:18px;
-  box-shadow:0 8px 24px rgba(0,0,0,.25); animation:pulsa 1.6s ease-in-out infinite; }
-body.ads ul { list-style:none; padding:0; margin:0 0 24px; font-size:16px; line-height:1.9; }
+body.ads p { opacity:1; margin:0 0 14px; }
+body.ads a.botao { padding:17px 10px; }
+body.ads #selos { display:block; font-size:14px; margin:8px 0 20px; }
+body.ads #anuncio { display:block; }
+#anuncio h2 { font-size:19px; margin:0 0 10px; }
+.grade { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.of { position:relative; display:flex; flex-direction:column; background:#fff; color:#2c1440; border-radius:14px; padding:8px 8px 11px; text-align:left; }
+.of img { width:100%; height:auto; aspect-ratio:1; border:0; border-radius:9px; }
+.of b { font-size:14px; line-height:1.25; margin:7px 0 4px; min-height:35px; }
+.of s { font-size:13px; color:#6b5a78; }
+.of strong { font-size:21px; line-height:1.15; color:var(--roxo); }
+.of em { font-size:12px; font-style:normal; color:#6b5a78; }
+.of i { position:absolute; top:13px; left:13px; background:var(--amarelo); font-style:normal; font-weight:800; font-size:13px; padding:2px 8px; border-radius:8px; }
+body.ads p.nota { font-size:13px; margin:10px 0 18px; }
+.duvidas { text-align:left; margin:22px 0 0; }
+.duvidas b { color:var(--amarelo); }
 #entradas { display:none; margin:0 0 14px; font-size:15px; font-weight:700; color:var(--amarelo); }
-@keyframes pulsa { 0%,100% { transform:scale(1); } 50% { transform:scale(1.04); } }
 </style>
 </head>
 <body>
@@ -78,6 +91,8 @@ body.ads ul { list-style:none; padding:0; margin:0 0 24px; font-size:16px; line-
   <p id="texto">Achadinhos, cupons e promoções todos os dias.<br>Abrindo o grupo para você...</p>
   <div id="entradas"></div>
   <a class="botao" id="botao" href="https://chat.whatsapp.com/HNnErOQyrWFKNUZ3sV1H1W">✅ Entrar no grupo do WhatsApp</a>
+  <p id="selos">✅ Grátis &nbsp; ✅ Só ofertas &nbsp; ✅ Saia quando quiser</p>
+  <div id="anuncio"></div>
   <small>Prefere Telegram? <a class="tg" id="tg" href="https://t.me/ofertasdodiaadiabr">t.me/ofertasdodiaadiabr</a></small>
 </div>
 <script>
@@ -89,6 +104,17 @@ var GRUPOS = [
   // , { nome: "Ofertas do Dia a Dia #12", link: "https://chat.whatsapp.com/COLE_AQUI", cheio: false }
 ];
 // =======================
+
+// ==== OFERTAS DA PÁGINA DO ANÚNCIO: trocar toda semana ====
+// Só ofertas que saíram mesmo no grupo. Fotos na pasta ofertas/ (360x360, sem vermelho).
+var OFERTAS_DATA = "Ofertas postadas em 26 e 27/12. Os preços mudam rápido.";
+var OFERTAS = [
+  { foto: "ofertas/1.jpg", nome: "Luminária LED recarregável", de: "43,67", por: "23,58", off: 46, loja: "Shopee" },
+  { foto: "ofertas/2.jpg", nome: "Garrafa térmica inox 800 ml", de: "88,24", por: "45,00", off: 49, loja: "Shopee" },
+  { foto: "ofertas/3.jpg", nome: "Tapete de banheiro antiderrapante", de: "63,68", por: "22,44", off: 65, loja: "AliExpress" },
+  { foto: "ofertas/4.jpg", nome: "Fone Bluetooth sem fio", de: "92,86", por: "39,00", off: 58, loja: "Shopee" }
+];
+// ==========================================================
 
 var grupo = GRUPOS.filter(function (g) { return !g.cheio; })[0];
 var botao = document.getElementById("botao");
@@ -122,10 +148,24 @@ function entrarNoGrupo(destino, como) {
 
 if (MODO_ANUNCIO) {
   document.body.className = "ads";
-  document.getElementById("titulo").innerHTML = "Entre no Grupo VIP e receba as promoções <span>primeiro</span> 💜";
-  document.getElementById("texto").outerHTML =
-    "<ul><li>✅ Cupons e achadinhos todo dia</li><li>✅ Mercado Livre, Shopee e Amazon dos EUA</li><li>✅ Grátis e sem bagunça: só ofertas</li></ul>";
-  botao.textContent = "💜 QUERO ENTRAR NO GRUPO VIP";
+  document.getElementById("titulo").innerHTML = "Pague menos no que você <span>já ia comprar</span>";
+  document.getElementById("texto").textContent = "A gente procura as ofertas. Você só escolhe.";
+  botao.textContent = "💜 QUERO ENTRAR NO GRUPO";
+  document.getElementById("anuncio").innerHTML = "<h2>Saiu no grupo nesta semana</h2><div class='grade'>" +
+    OFERTAS.map(function (o) {
+      return "<div class='of'><i>-" + o.off + "%</i><img src='" + o.foto + "' width='360' height='360' alt=''><b>" + o.nome +
+        "</b><s>R$ " + o.de + "</s><strong>R$ " + o.por + "</strong><em>" + o.loja + "</em></div>";
+    }).join("") + "</div><p class='nota'>" + OFERTAS_DATA + "</p>" +
+    "<a class='botao' id='botao2' href='#'>💜 QUERO ENTRAR NO GRUPO</a>" +
+    "<div class='duvidas'><p><b>É grátis?</b><br>Sim. Você não paga nada para entrar nem para ficar.</p>" +
+    "<p><b>Vou receber conversa de todo mundo?</b><br>Não. Só a gente posta, e só ofertas.</p>" +
+    "<p><b>Onde eu compro?</b><br>Direto na loja: Mercado Livre, Shopee ou AliExpress.</p>" +
+    "<p><b>Posso sair?</b><br>Sim, quando quiser.</p></div>";
+  // O segundo botão faz o mesmo que o primeiro (mesmo link, mesma contagem)
+  document.getElementById("botao2").addEventListener("click", function (ev) {
+    ev.preventDefault();
+    botao.click();
+  });
   // Número REAL de quem entrou nos grupos (contado pela ponte). Só aparece a partir de 3.
   fetch("https://wa.ofertasdodiaadia.com.br/entradas").then(function (r) { return r.json(); }).then(function (d) {
     var n = d.hoje >= 3 ? d.hoje : (d.ultimas24h >= 3 ? d.ultimas24h : 0);
@@ -145,6 +185,7 @@ if (grupo) {
 } else {
   botao.href = "https://t.me/ofertasdodiaadiabr";
   botao.textContent = "✅ Grupos cheios: entre no Telegram";
+  if (MODO_ANUNCIO) document.getElementById("botao2").textContent = botao.textContent;
 }
 
 // Clique no botão: avisa o Analytics e o Pixel (Lead) e depois abre o grupo
